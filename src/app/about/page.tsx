@@ -36,7 +36,7 @@ const skillGroups = [
 // Taken from the TeachComputing work in Linear, so each line is something that shipped
 // (or, for the account work, is under way).
 const leadWork = [
-  { title: 'Rails 7.1 → 8.1', detail: 'on two apps, replacing Webpacker with Importmap and Turbo.' },
+  { title: 'Rails 6.1 → 8.1', detail: 'two upgrades on TeachComputing.org, and Curriculum to 8.1 too.' },
   { title: 'Strapi 5', detail: 'upgraded the CMS and moved pages such as Isaac Computer Science into it.' },
   { title: 'For teachers', detail: 'clearer course pages, and achievements carried over in the certificate refresh.' },
   { title: 'Security', detail: 'regular dependency updates, and tools to anonymise old accounts.' },
