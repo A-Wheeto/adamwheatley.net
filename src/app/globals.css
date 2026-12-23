@@ -26,6 +26,18 @@
   }
 }
 
+/* ── Home content on very large screens ──
+   The home page is sized for laptop and desktop screens; on big monitors the
+   820px content column looks lost, so scale it up. Height is part of each
+   condition so the page still fits on one screen. */
+@media (min-width: 1900px) and (min-height: 1150px) {
+  .home-content { zoom: 1.2; }
+}
+
+@media (min-width: 2400px) and (min-height: 1350px) {
+  .home-content { zoom: 1.4; }
+}
+
 /* ── Hover on the career bars in the home illustration ──
    Each bar (faces, year and front artwork) is one .illustration-bar group. */
 .illustration-bar {

@@ -1,4 +1,4 @@
-// "Lead developer" sun sticker on the TeachComputing.org tile. Its rays and glow move on hover (see globals.css).
+// "I lead this" sun sticker on the TeachComputing.org tile. Its rays and glow move on hover (see globals.css).
 // Converted from the Claude Design mock (MockHomeSplit); decorative only.
 export default function LeadSticker({ className }: { className?: string }) {
   return (
@@ -39,8 +39,8 @@ export default function LeadSticker({ className }: { className?: string }) {
       <circle cx="65" cy="50" r="40" fill="#f2c14e" />
       <circle cx="65" cy="50" r="40" fill="none" stroke="#f7d06d" strokeWidth="3" />
       <path d="M38 36 A32 32 0 0 1 60 19" fill="none" stroke="#fbe3a0" strokeWidth="2.5" strokeLinecap="round" opacity=".8" />
-      <text x="65" y="45" textAnchor="middle" style={{ fontWeight: 800, fontSize: "11.5px", letterSpacing: ".02em" }} fill="#1c2b22">LEAD</text>
-      <text x="65" y="57" textAnchor="middle" style={{ fontWeight: 800, fontSize: "11.5px", letterSpacing: ".02em" }} fill="#1c2b22">DEVELOPER</text>
+      <text x="65" y="45" textAnchor="middle" style={{ fontWeight: 800, fontSize: "11.5px", letterSpacing: ".02em" }} fill="#1c2b22">I LEAD</text>
+      <text x="65" y="57" textAnchor="middle" style={{ fontWeight: 800, fontSize: "11.5px", letterSpacing: ".02em" }} fill="#1c2b22">THIS</text>
       <path d="M120 84 Q120 89 125 89 Q120 89 120 94 Q120 89 115 89 Q120 89 120 84 Z" fill="#f2c14e" />
     </svg>
   )

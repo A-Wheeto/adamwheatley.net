@@ -1,9 +1,16 @@
 // Isometric career blocks under a night sky, filling the left half of the home page.
 // Converted from the Claude Design mock (MockHomeSplit); decorative only.
 // Each career bar is grouped as .illustration-bar so it lifts on hover (see globals.css).
+// Beside the content (1120px and up) it is cropped from the top, so the bars and
+// their years are never cut off; as a banner on smaller screens it's centred.
 export default function HomeIllustration() {
   return (
-    <svg viewBox="0 0 600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" className="absolute inset-0 block h-full w-full">
+    <svg
+      viewBox="0 0 600 900"
+      preserveAspectRatio="xMidYMax slice"
+      aria-hidden="true"
+      className="absolute left-0 top-1/2 block h-auto w-full -translate-y-1/2 min-[1120px]:inset-0 min-[1120px]:h-full min-[1120px]:translate-y-0"
+    >
       <circle cx="341" cy="164" r="1.4" fill="#f4f1ea" opacity="0.8" />
       <circle cx="59" cy="84" r="2" fill="#f4f1ea" opacity="0.35" />
       <circle cx="384" cy="606" r="1" fill="#f4f1ea" opacity="0.8" />
