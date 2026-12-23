@@ -13,3 +13,14 @@ export function yearsSince(start: Date, now = new Date()): number {
     (now.getMonth() === start.getMonth() && now.getDate() < start.getDate())
   return beforeAnniversary ? years - 1 : years
 }
+
+const NUMBER_WORDS = [
+  'Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten',
+  'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen',
+  'Nineteen', 'Twenty',
+]
+
+// "Eight" for 8, for headings that read better in words. Falls back to digits past 20.
+export function inWords(n: number): string {
+  return NUMBER_WORDS[n] ?? String(n)
+}

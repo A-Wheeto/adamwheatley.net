@@ -1,7 +1,8 @@
 import Link from 'next/link'
-import { CAREER_START, CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL, yearsSince } from '@/data/site'
+import { CAREER_START, CONTACT_EMAIL, yearsSince } from '@/data/site'
 import HomeIllustration from '@/components/home/HomeIllustration'
-import LogoMark from '@/components/home/LogoMark'
+import SiteHeader from '@/components/SiteHeader'
+import { contactButtonOutline, contactButtonSolid, eyebrow } from '@/components/styles'
 import CareerSteps from '@/components/home/CareerSteps'
 import SoloSticker from '@/components/home/SoloSticker'
 import LeadSticker from '@/components/home/LeadSticker'
@@ -19,15 +20,9 @@ import RotatingLine from '@/components/home/RotatingLine'
 // Rebuild once a day so "years in tech" ticks over without a deploy.
 export const revalidate = 86400
 
-const buttonHover = 'transition-[background-color,border-color,color,translate] duration-150 motion-safe:hover:-translate-y-0.5'
-const pill = `rounded-full px-[15px] py-[9px] text-sm font-bold ${buttonHover} @max-[620px]:px-[11px] @max-[620px]:py-[7px] @max-[620px]:text-[13px]`
-const pillLight = `${pill} bg-white hover:bg-sage hover:text-sage-ink`
-const pillDark = `${pill} bg-ink text-cream hover:bg-forest`
 // Only the tiles that are links move on hover, so the others don't look clickable.
 const tileLink = `rounded-3xl motion-safe:transition-transform motion-safe:duration-200 project-tile relative flex flex-col gap-2 bg-white px-6 py-[22px] hover:shadow-[0_14px_30px_rgba(28,43,34,0.10)] motion-safe:hover:-translate-y-1`
 const sticker = 'absolute -right-[30px] h-[100px] w-[130px] overflow-visible @max-[620px]:-right-2 @max-[620px]:-top-[30px] @max-[620px]:h-[85px] @max-[620px]:w-[110px]'
-const eyebrow = 'text-xs font-bold uppercase tracking-[0.08em]'
-const contactButton = `rounded-full px-[18px] py-3 text-[15px] font-extrabold focus-visible:outline-white ${buttonHover}`
 
 export default function HomePage() {
   return (
@@ -42,21 +37,10 @@ export default function HomePage() {
       <div className="@container min-w-0 flex-1 min-[1120px]:flex min-[1120px]:min-h-screen min-[1120px]:flex-col min-[1120px]:justify-center">
         {/* .home-content scales up on very large screens (globals.css) */}
         <div className="home-content mx-auto flex w-full max-w-[820px] flex-col gap-3 px-9 py-3.5 @max-[620px]:p-4">
-          <header className="flex flex-wrap items-start justify-between gap-3 @max-[620px]:justify-start">
-            <Link
-              href="/"
-              aria-label="Adam Wheatley, home"
-              className="logo-link relative z-[5] -mb-[46px] -ml-2.5 -mt-1.5 block leading-[0] @max-[620px]:hidden"
-            >
-              <LogoMark />
-            </Link>
-            <nav aria-label="Main" className="flex flex-wrap justify-end gap-2 @max-[620px]:gap-1.5">
-              <Link href="/about" className={pillLight}>About</Link>
-              <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className={pillLight}>GitHub</a>
-              <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className={pillLight}>LinkedIn</a>
-              <a href={`mailto:${CONTACT_EMAIL}`} className={pillDark}>Get in touch</a>
-            </nav>
-          </header>
+          <SiteHeader
+            className="items-start @max-[620px]:justify-start"
+            logoClassName="-mb-[46px] -ml-2.5 -mt-1.5 @max-[620px]:hidden"
+          />
 
           <main className="flex flex-col gap-3">
             <section className="flex flex-col gap-2.5 rounded-3xl bg-white px-8 pb-[22px] pt-[34px]">
@@ -74,8 +58,8 @@ export default function HomePage() {
               <section className="flex flex-col gap-2.5 rounded-3xl bg-ink px-6 py-[22px] text-cream">
                 <h2 className={`${eyebrow} text-sage-muted`}>Right now</h2>
                 <p className="text-[17px] font-semibold leading-[25px]">
-                  Leading development on TeachComputing.org at STEM Learning, with a Ruby and Rails
-                  upgrade shipped in 2026.
+                  Leading development on TeachComputing.org at STEM Learning, with a Rails 8.1 upgrade
+                  shipped in 2026.
                 </p>
                 <ul className="mt-auto flex flex-wrap gap-1.5 pt-1.5">
                   {['Ruby on Rails', 'Rails upgrade', 'Strapi 5'].map((chip) => (
@@ -126,15 +110,12 @@ export default function HomePage() {
                 Let&apos;s build something good together.
               </h2>
               <div className="flex flex-wrap gap-2.5">
-                <Link
-                  href="/about"
-                  className={`${contactButton} border-2 border-mint-line text-white hover:border-white hover:bg-white/15`}
-                >
+                <Link href="/about" className={contactButtonOutline}>
                   More about me
                 </Link>
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
-                  className={`${contactButton} bg-white text-ink hover:bg-sage hover:text-sage-ink`}
+                  className={contactButtonSolid}
                 >
                   Email me
                 </a>

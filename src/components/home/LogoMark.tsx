@@ -6,9 +6,9 @@
 // swells and the moon makes one orbit (see globals.css). The two halves of the
 // ring sit behind and in front of the planet, so both carry .logo-ring and tilt
 // together; the front half's clip turns with it.
-export default function LogoMark() {
+export default function LogoMark({ width = 132 }: { width?: number }) {
   return (
-    <svg viewBox="0 0 72 48" width="132" height="88" aria-hidden="true" overflow="visible">
+    <svg viewBox="0 0 72 48" width={width} height={(width * 2) / 3} aria-hidden="true" overflow="visible">
       <defs>
         <clipPath id="awdisc">
           <circle cx="36" cy="24" r="17" />
