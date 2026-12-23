@@ -23,7 +23,7 @@ export function CaseStudyLayout({ next, children }: { next: { href: string; labe
       <PageDecor />
 
       <div className="relative z-[1] mx-auto flex max-w-[1200px] flex-col gap-4 px-8 pb-16 pt-10 @max-[620px]:px-4 @max-[620px]:pb-10 @max-[620px]:pt-4">
-        <SiteHeader className="mb-5 items-center" logoClassName="-my-2.5 -ml-2.5" logoWidth={108} next={next} />
+        <SiteHeader className="mb-5 items-center @max-[620px]:mb-0" logoClassName="-my-2.5 -ml-2.5" logoWidth={108} next={next} />
         <main className="grid grid-cols-4 gap-4 @max-[900px]:grid-cols-2 @max-[560px]:grid-cols-1">{children}</main>
       </div>
     </div>
@@ -34,9 +34,13 @@ export function Tile({ span, className = '', children }: { span: 2 | 4; classNam
   return <section className={`${spans[span]} rounded-[28px] p-8 @max-[560px]:p-6 ${className}`}>{children}</section>
 }
 
-/** The big white tile at the top left: a label chip, a sticker, the page's h1 and a short intro. */
+/**
+ * The big white tile at the top left: a label chip, a sticker, the page's h1 and a short intro.
+ * Pass shortLabel when the label is long enough to run under the sticker on small phones.
+ */
 export function CaseStudyHero({
   label,
+  shortLabel,
   labelClassName,
   sticker,
   title,
@@ -44,6 +48,7 @@ export function CaseStudyHero({
   children,
 }: {
   label: string
+  shortLabel?: string
   labelClassName: string
   sticker: ReactNode
   title: string
@@ -52,7 +57,16 @@ export function CaseStudyHero({
 }) {
   return (
     <section className="relative col-span-2 row-span-2 flex min-h-[360px] flex-col justify-between gap-6 rounded-[28px] bg-white p-9 @max-[900px]:row-span-1 @max-[560px]:col-span-1 @max-[560px]:min-h-0 @max-[560px]:p-6">
-      <p className={`self-start rounded-full px-3 py-1.5 text-[13px] font-bold ${labelClassName}`}>{label}</p>
+      <p className={`self-start rounded-full px-3 py-1.5 text-[13px] font-bold ${labelClassName}`}>
+        {shortLabel ? (
+          <>
+            <span className="@max-[420px]:hidden">{label}</span>
+            <span className="hidden @max-[420px]:inline">{shortLabel}</span>
+          </>
+        ) : (
+          label
+        )}
+      </p>
       {sticker}
       <div>
         <h1 className={`mb-4 font-extrabold tracking-[-0.04em] ${titleClassName}`}>{title}</h1>

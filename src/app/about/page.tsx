@@ -78,10 +78,10 @@ export default function AboutPage() {
       <PageDecor />
 
       <div className="relative z-[1] mx-auto flex max-w-[1100px] flex-col gap-4 px-8 pb-16 pt-9 @max-[620px]:px-4 @max-[620px]:pb-10 @max-[620px]:pt-4">
-        <SiteHeader current="about" className="mb-5 items-center" logoClassName="-my-2.5 -ml-2.5" logoWidth={108} />
+        <SiteHeader current="about" className="mb-5 items-center @max-[620px]:mb-0" logoClassName="-my-2.5 -ml-2.5" logoWidth={108} />
 
         <main className="flex flex-col gap-4">
-          <section className="mt-2 rounded-[28px] bg-white p-9 @max-[620px]:p-6">
+          <section className="mt-2 rounded-[28px] bg-white p-9 @max-[620px]:mt-0 @max-[620px]:p-6">
             <p className={`${eyebrow} mb-2.5 text-[13px] text-ink-muted`}>About</p>
             <h1 className="mb-3 text-[52px] font-extrabold leading-[56px] tracking-[-0.04em] @max-[620px]:text-[36px] @max-[620px]:leading-[40px]">
               {inWords(years)} years, from the support desk to the codebase.

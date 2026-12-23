@@ -66,7 +66,7 @@ const leadWork = [
 
 export default function TeachComputingCaseStudy() {
   return (
-    <CaseStudyLayout next={{ href: '/projects/clipdin', label: 'Next: ClipdIn' }}>
+    <CaseStudyLayout next={{ href: '/projects/clipdin', label: 'ClipdIn' }}>
       <CaseStudyHero
         label="Case study · work"
         labelClassName="bg-blush"

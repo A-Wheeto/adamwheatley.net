@@ -47,9 +47,10 @@ const stats = [
 
 export default function ClipdInCaseStudy() {
   return (
-    <CaseStudyLayout next={{ href: '/projects/teachcomputing', label: 'Next: TeachComputing.org' }}>
+    <CaseStudyLayout next={{ href: '/projects/teachcomputing', label: 'TeachComputing.org' }}>
       <CaseStudyHero
         label="Case study · personal project"
+        shortLabel="Personal project"
         labelClassName="bg-mist"
         sticker={
           <SoloSticker className="absolute right-[22px] top-[18px] h-[120px] w-[156px] overflow-visible @max-[560px]:right-2 @max-[560px]:top-2 @max-[560px]:h-[85px] @max-[560px]:w-[110px]" />
