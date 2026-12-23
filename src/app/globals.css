@@ -18,13 +18,14 @@
   --color-peach-ink: #5a3a26;   /* text on peach */
   --color-mint-line: #cfe3d6;   /* outline button on forest */
   --color-peach-deep: #3d2616;  /* strong text on peach */
-  --color-lilac: #e9e2f4;       /* Welsh booking tile (About) */
+  --color-lilac: #e9e2f4;       /* "What I lead" tile (About) */
   --color-lilac-ink: #4a3d63;   /* labels on lilac */
   --color-lilac-deep: #3f3552;  /* body text on lilac */
   --color-oat: #ebe5d9;         /* "What I work with" tile (About) */
   --color-oat-line: #e2dccf;    /* chip borders on oat */
   --color-rule: #ece7dd;        /* dividers on white tiles */
   --color-mist: #eef2f7;        /* "Case study" label on case study pages */
+  --color-blush: #f7eeef;       /* "Case study" label and picture tile (TeachComputing) */
 }
 
 @layer base {
