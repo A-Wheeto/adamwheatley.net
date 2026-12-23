@@ -1,14 +1,14 @@
-// Decoration in the page margins on the About page, from the MockAbout board:
+// Decoration in the page margins on the About and case study pages, from the mock boards:
 // a lilac planet with sparkles at the top right and a moon at the bottom left.
 // Only shown when the screen is wide enough for them to sit beside the tiles
 // rather than behind them. Like the other planets, the ring's far side passes
 // behind the planet: it's drawn whole first, then its near half again on top.
-export default function AboutDecor() {
+export default function PageDecor() {
   return (
     <div aria-hidden="true" className="pointer-events-none hidden min-[1220px]:block">
       <svg viewBox="0 0 160 160" className="absolute right-1 top-[120px] h-[110px] w-[110px]">
         <defs>
-          <clipPath id="about-planet-ring-front">
+          <clipPath id="decor-planet-ring-front">
             {/* everything below a line through the ring's centre, at its -20° tilt */}
             <path d="M-50 18.2 L50 -18.2 L50 40 L-50 40 Z" />
           </clipPath>
@@ -17,7 +17,7 @@ export default function AboutDecor() {
           <ellipse rx="40" ry="9" fill="none" stroke="#f6b89a" strokeWidth="4" transform="rotate(-20)" />
           <circle r="22" fill="#e9e2f4" />
           <path d="M-22 0 A22 22 0 0 0 22 0 Z" fill="#c9bde3" />
-          <g clipPath="url(#about-planet-ring-front)">
+          <g clipPath="url(#decor-planet-ring-front)">
             <ellipse rx="40" ry="9" fill="none" stroke="#f6b89a" strokeWidth="4" transform="rotate(-20)" />
           </g>
         </g>

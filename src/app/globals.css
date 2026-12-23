@@ -24,6 +24,7 @@
   --color-oat: #ebe5d9;         /* "What I work with" tile (About) */
   --color-oat-line: #e2dccf;    /* chip borders on oat */
   --color-rule: #ece7dd;        /* dividers on white tiles */
+  --color-mist: #eef2f7;        /* "Case study" label on case study pages */
 }
 
 @layer base {

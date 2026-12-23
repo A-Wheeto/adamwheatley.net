@@ -11,6 +11,7 @@ const pill = `rounded-full px-[15px] py-[9px] text-sm font-bold ${buttonHover} @
 const pillLight = `${pill} bg-white hover:bg-sage hover:text-sage-ink`
 const pillCurrent = `${pill} bg-sage text-sage-ink`
 const pillDark = `${pill} bg-ink text-cream hover:bg-forest`
+const pillOutline = `${pill} border-2 border-ink !px-[13px] !py-[7px] hover:bg-ink hover:text-cream @max-[620px]:!px-[9px] @max-[620px]:!py-[5px]`
 
 type Props = {
   // The page this header is on, so its link is marked as the current page.
@@ -18,9 +19,11 @@ type Props = {
   className?: string
   logoClassName?: string
   logoWidth?: number
+  // An extra outlined link at the end of the nav, e.g. to the next case study.
+  next?: { href: string; label: string }
 }
 
-export default function SiteHeader({ current, className = '', logoClassName = '', logoWidth }: Props) {
+export default function SiteHeader({ current, className = '', logoClassName = '', logoWidth, next }: Props) {
   return (
     <header className={`flex flex-wrap justify-between gap-3 ${className}`}>
       <Link
@@ -41,6 +44,11 @@ export default function SiteHeader({ current, className = '', logoClassName = ''
         <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className={pillLight}>GitHub</a>
         <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className={pillLight}>LinkedIn</a>
         <a href={`mailto:${CONTACT_EMAIL}`} className={pillDark}>Get in touch</a>
+        {next && (
+          <Link href={next.href} className={pillOutline}>
+            {next.label} <span aria-hidden="true">→</span>
+          </Link>
+        )}
       </nav>
     </header>
   )

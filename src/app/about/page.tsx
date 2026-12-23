@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { CAREER_START, CONTACT_EMAIL, inWords, yearsSince } from '@/data/site'
 import { experience } from '@/data/experience'
 import SiteHeader from '@/components/SiteHeader'
-import AboutDecor from '@/components/about/AboutDecor'
+import PageDecor from '@/components/PageDecor'
 import { contactButtonOutline, contactButtonSolid, eyebrow } from '@/components/styles'
 
 // Layout follows the "About" board. The page is a container, so the two tile
@@ -66,7 +66,7 @@ export default function AboutPage() {
 
   return (
     <div className="@container relative min-h-screen overflow-hidden">
-      <AboutDecor />
+      <PageDecor />
 
       <div className="relative z-[1] mx-auto flex max-w-[1100px] flex-col gap-4 px-8 pb-16 pt-9 @max-[620px]:px-4 @max-[620px]:pb-10 @max-[620px]:pt-4">
         <SiteHeader current="about" className="mb-5 items-center" logoClassName="-my-2.5 -ml-2.5" logoWidth={108} />
