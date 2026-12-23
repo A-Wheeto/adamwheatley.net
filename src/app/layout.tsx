@@ -1,7 +1,14 @@
 import type { Metadata } from 'next'
+import { Manrope } from 'next/font/google'
 import './globals.css'
-import NavBar from '@/components/NavBar'
-import BackgroundLayers from '@/components/BackgroundLayers'
+import { GITHUB_URL } from '@/data/site'
+
+const manrope = Manrope({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-manrope',
+  display: 'swap',
+})
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://adamwheatley.net'),
@@ -42,8 +49,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <body>
+    <html lang="en-GB" className={`${manrope.variable} scroll-smooth`}>
+      <body className="bg-cream text-ink antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -53,39 +60,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               name: 'Adam Wheatley',
               jobTitle: 'Full-Stack Developer',
               url: 'https://adamwheatley.net',
-              sameAs: [
-                'https://github.com/A-Wheeto',
-                'https://www.linkedin.com/in/adam-wheatley-643810195',
-              ],
+              sameAs: [GITHUB_URL, 'https://www.linkedin.com/in/adam-wheatley-643810195'],
             }),
           }}
         />
-        <BackgroundLayers />
-        <NavBar />
-        <main style={{ position: 'relative', zIndex: 1 }}>
-          {children}
-        </main>
-        <footer className="footer">
-          <span className="footer-brand">adam_wheatley · {new Date().getFullYear()}</span>
-          <div className="flex gap-4">
-            <a
-              href="https://github.com/A-Wheeto"
-              className="footer-link"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              GitHub
-            </a>
-            <a
-              href="https://uk.linkedin.com/in/adam-wheatley-643810195"
-              className="footer-link"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              LinkedIn
-            </a>
-          </div>
-        </footer>
+        {children}
       </body>
     </html>
   )

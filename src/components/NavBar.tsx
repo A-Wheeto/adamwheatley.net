@@ -2,14 +2,12 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { GITHUB_URL, LINKEDIN_URL } from '@/data/site'
 
 const TABS = [
   { label: 'home.rb', href: '/' },
   { label: 'projects.rb', href: '/projects' },
 ]
-
-const GITHUB_URL = 'https://github.com/A-Wheeto'
-const LINKEDIN_URL = 'https://uk.linkedin.com/in/adam-wheatley-643810195'
 
 function GitHubIcon() {
   return (

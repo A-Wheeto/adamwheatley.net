@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <rect width="100" height="100" rx="20" fill="#059669"/>
-  <text x="50" y="70" font-family="system-ui, -apple-system, sans-serif" font-size="60" font-weight="bold" fill="white" text-anchor="middle">A</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><ellipse cx="32" cy="38" rx="30" ry="8" fill="none" stroke="#f2c14e" stroke-width="4" transform="rotate(-10 32 38)"/><circle cx="32" cy="29" r="22" fill="#2f6b4f"/><text x="32" y="36" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="19" fill="#f4f1ea">AW</text><path d="M3 43 A30 8 -10 0 0 61 33" fill="none" stroke="#f2c14e" stroke-width="4"/></svg>
