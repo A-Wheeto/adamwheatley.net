@@ -17,6 +17,16 @@ export const metadata: Metadata = {
   description:
     'Full-stack developer at STEM Learning, leading development on TeachComputing.org. From the IT support desk to Rails and Next.js.',
   alternates: { canonical: '/about' },
+  // A page's openGraph replaces the root one entirely, so the image is named again here.
+  openGraph: {
+    type: 'profile',
+    locale: 'en_GB',
+    url: '/about',
+    siteName: 'Adam Wheatley Portfolio',
+    title: 'About Adam Wheatley',
+    description: 'Full-stack developer at STEM Learning, leading development on TeachComputing.org.',
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Adam Wheatley — Full-Stack Developer' }],
+  },
 }
 
 const tile = 'rounded-[28px] p-7 @max-[620px]:p-5'
