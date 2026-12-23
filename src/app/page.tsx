@@ -8,7 +8,9 @@ import LeadSticker from '@/components/home/LeadSticker'
 import RotatingLine from '@/components/home/RotatingLine'
 
 // Layout follows the "Home with illustration (one screen)" board. From 1120px
-// wide the illustration sits on the left and stays put while the page scrolls;
+// wide the illustration sits on the left and stays put while the page scrolls.
+// The panel's width is worked out in globals.css (.home-art-panel): half the
+// screen where there's room, as on 1920x1080;
 // on screens tall enough (about 900px) everything fits without scrolling.
 // Narrower than that, the illustration becomes a banner above the content.
 // The content column is a container, so the tiles stack once that column (not
@@ -32,7 +34,7 @@ export default function HomePage() {
     <div className="min-[1120px]:flex">
       <div
         aria-hidden="true"
-        className="relative h-[360px] overflow-hidden bg-ink min-[1120px]:sticky min-[1120px]:top-0 min-[1120px]:h-screen min-[1120px]:w-[44%] min-[1120px]:flex-none"
+        className="relative h-[360px] overflow-hidden bg-ink min-[1120px]:sticky min-[1120px]:top-0 min-[1120px]:h-screen min-[1120px]:w-1/2 home-art-panel min-[1120px]:flex-none"
       >
         <HomeIllustration />
       </div>
@@ -44,7 +46,7 @@ export default function HomePage() {
             <Link
               href="/"
               aria-label="Adam Wheatley, home"
-              className="relative z-[5] -mb-[46px] -ml-2.5 -mt-1.5 block leading-[0] @max-[620px]:hidden"
+              className="logo-link relative z-[5] -mb-[46px] -ml-2.5 -mt-1.5 block leading-[0] @max-[620px]:hidden"
             >
               <LogoMark />
             </Link>

@@ -12,7 +12,7 @@ const INTERVAL_MS = 2200
 //
 // Every version of the line sits in the same grid cell with only the current one
 // visible, so the line always takes the space of the longest version and the
-// content below doesn't jump when a longer word wraps on a narrow screen.
+// content below doesn't jump as the words change.
 export default function RotatingLine({ className }: { className?: string }) {
   const [index, setIndex] = useState(0)
 
@@ -31,7 +31,11 @@ export default function RotatingLine({ className }: { className?: string }) {
       {WORDS.map((word, i) => (
         <span key={word} className={`[grid-area:1/1] ${i === index ? '' : 'invisible'}`}>
           I build{' '}
-          <span className="whitespace-nowrap rounded-[10px] bg-sage px-2.5 text-sage-ink">{word}</span>
+          {/* On narrow columns "tools teachers use" can't share a line with "I build",
+              so every word goes on its own line there and the height never changes. */}
+          <span className="whitespace-nowrap rounded-[10px] bg-sage px-2.5 text-sage-ink @max-[440px]:mt-1 @max-[440px]:block @max-[440px]:w-fit">
+            {word}
+          </span>
         </span>
       ))}
     </p>

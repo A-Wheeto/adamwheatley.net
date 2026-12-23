@@ -1,16 +1,56 @@
 // Isometric career blocks under a night sky, filling the left half of the home page.
 // Converted from the Claude Design mock (MockHomeSplit); decorative only.
 // Each career bar is grouped as .illustration-bar so it lifts on hover (see globals.css).
-// Beside the content (1120px and up) it is cropped from the top, so the bars and
-// their years are never cut off; as a banner on smaller screens it's centred.
+// The design's scene is 600x900; the viewBox adds 100 units of sky either side
+// (extra stars, and the arrow runs on to the edge) so it can fill a half-screen
+// panel on 16:9 screens. Beside the content (1120px and up) the panel is never
+// wider than 800x900, so the scene fills it and only that extra sky is trimmed
+// on narrower panels. As a banner on smaller screens it's centred.
 export default function HomeIllustration() {
   return (
     <svg
-      viewBox="0 0 600 900"
+      viewBox="-100 0 800 900"
       preserveAspectRatio="xMidYMax slice"
       aria-hidden="true"
       className="absolute left-0 top-1/2 block h-auto w-full -translate-y-1/2 min-[1120px]:inset-0 min-[1120px]:h-full min-[1120px]:translate-y-0"
     >
+      {/* Extra sky either side of the original 600-wide scene, so it can fill a half-screen panel */}
+      <circle cx="-81" cy="337" r="2" fill="#f4f1ea" opacity="0.8" />
+      <circle cx="-14" cy="115" r="1" fill="#f4f1ea" opacity="0.8" />
+      <circle cx="-17" cy="579" r="1.4" fill="#f4f1ea" opacity="0.8" />
+      <circle cx="-26" cy="512" r="2" fill="#f4f1ea" opacity="0.55" />
+      <circle cx="-66" cy="12" r="2" fill="#f4f1ea" opacity="0.35" />
+      <circle cx="-82" cy="304" r="1" fill="#f4f1ea" opacity="0.55" />
+      <circle cx="-95" cy="512" r="2" fill="#f4f1ea" opacity="0.55" />
+      <circle cx="-70" cy="416" r="1.4" fill="#f4f1ea" opacity="0.55" />
+      <circle cx="-51" cy="395" r="2" fill="#f4f1ea" opacity="0.8" />
+      <circle cx="-15" cy="88" r="2" fill="#f4f1ea" opacity="0.55" />
+      <circle cx="-85" cy="580" r="2" fill="#f4f1ea" opacity="0.55" />
+      <circle cx="-60" cy="478" r="1" fill="#f4f1ea" opacity="0.8" />
+      <circle cx="-6" cy="601" r="1.4" fill="#f4f1ea" opacity="0.35" />
+      <circle cx="-6" cy="387" r="1.4" fill="#f4f1ea" opacity="0.55" />
+      <circle cx="-42" cy="102" r="1.4" fill="#f4f1ea" opacity="0.8" />
+      <circle cx="-26" cy="520" r="1" fill="#f4f1ea" opacity="0.55" />
+      <circle cx="668" cy="624" r="1.4" fill="#f4f1ea" opacity="0.55" />
+      <circle cx="671" cy="274" r="1.4" fill="#f4f1ea" opacity="0.8" />
+      <circle cx="665" cy="535" r="2" fill="#f4f1ea" opacity="0.35" />
+      <circle cx="677" cy="239" r="1" fill="#f4f1ea" opacity="0.35" />
+      <circle cx="694" cy="545" r="2" fill="#f4f1ea" opacity="0.35" />
+      <circle cx="695" cy="647" r="1.4" fill="#f4f1ea" opacity="0.55" />
+      <circle cx="622" cy="503" r="1" fill="#f4f1ea" opacity="0.35" />
+      <circle cx="684" cy="477" r="2" fill="#f4f1ea" opacity="0.55" />
+      <circle cx="695" cy="568" r="1.4" fill="#f4f1ea" opacity="0.8" />
+      <circle cx="655" cy="325" r="2" fill="#f4f1ea" opacity="0.8" />
+      <circle cx="668" cy="500" r="1.4" fill="#f4f1ea" opacity="0.55" />
+      <circle cx="629" cy="311" r="1.4" fill="#f4f1ea" opacity="0.35" />
+      <circle cx="608" cy="163" r="2" fill="#f4f1ea" opacity="0.8" />
+      <circle cx="662" cy="545" r="1.4" fill="#f4f1ea" opacity="0.55" />
+      <circle cx="629" cy="276" r="2" fill="#f4f1ea" opacity="0.55" />
+      <circle cx="663" cy="533" r="1.4" fill="#f4f1ea" opacity="0.55" />
+      <path d="M-58 132 Q-58 140 -50 140 Q-58 140 -58 148 Q-58 140 -66 140 Q-58 140 -58 132 Z" fill="#f2c14e" />
+      <path d="M-24 424 Q-24 430 -18 430 Q-24 430 -24 436 Q-24 430 -30 430 Q-24 430 -24 424 Z" fill="#f4f1ea" />
+      <path d="M648 292 Q648 300 656 300 Q648 300 648 308 Q648 300 640 300 Q648 300 648 292 Z" fill="#f4f1ea" />
+      <path d="M676 554 Q676 560 682 560 Q676 560 676 566 Q676 560 670 560 Q676 560 676 554 Z" fill="#f2c14e" />
       <circle cx="341" cy="164" r="1.4" fill="#f4f1ea" opacity="0.8" />
       <circle cx="59" cy="84" r="2" fill="#f4f1ea" opacity="0.35" />
       <circle cx="384" cy="606" r="1" fill="#f4f1ea" opacity="0.8" />
@@ -107,19 +147,33 @@ export default function HomeIllustration() {
       <circle cx="264" cy="205" r="1.4" fill="#f4f1ea" opacity="0.35" />
       <circle cx="110" cy="529" r="1.4" fill="#f4f1ea" opacity="0.8" />
       <circle cx="38" cy="74" r="1.4" fill="#f4f1ea" opacity="0.55" />
+      {/* Ringed planet: the whole ring is drawn behind the planet, then its near half
+          again in front, cut along the ring's tilt, so the far side passes behind */}
       <g transform="translate(-280 40)">
-      <circle cx="440" cy="170" r="84" fill="#e8553d" />
-      <circle cx="412" cy="144" r="19" fill="#f26b52" />
-      <circle cx="466" cy="202" r="12" fill="#d2452f" />
-      <circle cx="452" cy="132" r="8" fill="#f26b52" />
-      <ellipse cx="440" cy="176" rx="132" ry="23" fill="none" stroke="#f2c14e" strokeWidth="5" transform="rotate(-14 440 176)" opacity="0.9" />
+        <clipPath id="big-planet-ring-front">
+          <path d="M280 215.89 L600 136.11 L600 376 L280 376 Z" />
+        </clipPath>
+        <ellipse cx="440" cy="176" rx="132" ry="23" fill="none" stroke="#f2c14e" strokeWidth="5" transform="rotate(-14 440 176)" />
+        <circle cx="440" cy="170" r="84" fill="#e8553d" />
+        <circle cx="412" cy="144" r="19" fill="#f26b52" />
+        <circle cx="466" cy="202" r="12" fill="#d2452f" />
+        <circle cx="452" cy="132" r="8" fill="#f26b52" />
+        <g clipPath="url(#big-planet-ring-front)">
+          <ellipse cx="440" cy="176" rx="132" ry="23" fill="none" stroke="#f2c14e" strokeWidth="5" transform="rotate(-14 440 176)" />
+        </g>
       </g>
       <circle cx="392" cy="52" r="20" fill="#f4f1ea" />
       <circle cx="401" cy="45" r="17" fill="#1c2b22" />
       <g transform="translate(70 372)">
-      <circle r="14" fill="#e9e2f4" />
-      <path d="M-14 0 A14 14 0 0 0 14 0 Z" fill="#c9bde3" />
-      <ellipse rx="26" ry="6" fill="none" stroke="#f6b89a" strokeWidth="3" transform="rotate(-20)" />
+        <clipPath id="small-planet-ring-front">
+          <path d="M-40 14.56 L40 -14.56 L40 40 L-40 40 Z" />
+        </clipPath>
+        <ellipse rx="26" ry="6" fill="none" stroke="#f6b89a" strokeWidth="3" transform="rotate(-20)" />
+        <circle r="14" fill="#e9e2f4" />
+        <path d="M-14 0 A14 14 0 0 0 14 0 Z" fill="#c9bde3" />
+        <g clipPath="url(#small-planet-ring-front)">
+          <ellipse rx="26" ry="6" fill="none" stroke="#f6b89a" strokeWidth="3" transform="rotate(-20)" />
+        </g>
       </g>
       <line x1="236" y1="96" x2="296" y2="70" stroke="#f4f1ea" strokeWidth="2" strokeLinecap="round" opacity="0.25" />
       <line x1="276" y1="79" x2="316" y2="61" stroke="#f4f1ea" strokeWidth="2.5" strokeLinecap="round" opacity="0.6" />
@@ -267,8 +321,8 @@ export default function HomeIllustration() {
         <rect x="28" y="178" width="24" height="4" rx="2" fill="#3f8a66" />
         </g>
       </g>
-      <path d="M28 560 L104 470 L132 510 L184 404 L212 444 L262 340 L290 380 L340 276 L368 316 L430 196" fill="none" stroke="#14201a" strokeWidth="16" strokeLinejoin="miter" strokeLinecap="square" opacity="0.6" />
-      <path d="M28 560 L104 470 L132 510 L184 404 L212 444 L262 340 L290 380 L340 276 L368 316 L430 196" fill="none" stroke="#f2c14e" strokeWidth="9" strokeLinejoin="miter" strokeLinecap="square" />
+      <path d="M-71 677 L28 560 L104 470 L132 510 L184 404 L212 444 L262 340 L290 380 L340 276 L368 316 L430 196" fill="none" stroke="#14201a" strokeWidth="16" strokeLinejoin="miter" strokeLinecap="square" opacity="0.6" />
+      <path d="M-71 677 L28 560 L104 470 L132 510 L184 404 L212 444 L262 340 L290 380 L340 276 L368 316 L430 196" fill="none" stroke="#f2c14e" strokeWidth="9" strokeLinejoin="miter" strokeLinecap="square" />
       <polygon points="452,166 446,214 412,192" fill="#f2c14e" />
       </g>
     </svg>

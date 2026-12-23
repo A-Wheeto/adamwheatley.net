@@ -26,6 +26,22 @@
   }
 }
 
+/* ── Width of the illustration panel on the home page (1120px and up) ──
+   Half the screen, but never wider than the artwork (800x900, so it's never
+   cropped top or bottom), and leaving the content 780px so the tiles keep
+   their chips on one line and 1440x900 still fits on one screen. That gives
+   exactly half on 16:9 screens like 1920x1080 and about 46% at 1440x900.
+   The second term is a floor for small or squarish screens: the design's
+   original 2:3 scene width, as long as the content keeps 640px. */
+@media (min-width: 1120px) {
+  .home-art-panel {
+    width: max(
+      min(50%, 88.889vh, calc(100% - 780px)),
+      min(50%, 66.667vh, calc(100% - 640px))
+    );
+  }
+}
+
 /* ── Home content on very large screens ──
    The home page is sized for laptop and desktop screens; on big monitors the
    820px content column looks lost, so scale it up. Height is part of each
@@ -52,6 +68,36 @@
   }
 
   .illustration-bar:hover { translate: 0 -16px; }
+}
+
+/* ── Hover on the AW logo (LogoMark inside .logo-link) ── */
+.logo-planet,
+.logo-moon {
+  transform-box: view-box;
+  transform-origin: 36px 24px; /* the planet's centre */
+}
+
+.logo-ring {
+  transform-box: view-box;
+  transform-origin: 36px 26px; /* the ring's centre */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .logo-ring,
+  .logo-planet {
+    transition: rotate 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), scale 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .logo-moon { transition: rotate 1s cubic-bezier(0.65, 0, 0.35, 1); }
+
+  .logo-link:hover .logo-ring,
+  .logo-link:focus-visible .logo-ring { rotate: -6deg; } /* tilts further the way it already leans */
+
+  .logo-link:hover .logo-planet,
+  .logo-link:focus-visible .logo-planet { scale: 1.06; }
+
+  .logo-link:hover .logo-moon,
+  .logo-link:focus-visible .logo-moon { rotate: 360deg; }
 }
 
 /* ── Hover motion on the project stickers ──
