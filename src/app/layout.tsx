@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { Manrope } from 'next/font/google'
 import './globals.css'
-import { GITHUB_URL } from '@/data/site'
+import { GITHUB_URL, LINKEDIN_URL } from '@/data/site'
 
 const manrope = Manrope({
   subsets: ['latin'],
@@ -60,7 +60,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               name: 'Adam Wheatley',
               jobTitle: 'Full-Stack Developer',
               url: 'https://adamwheatley.net',
-              sameAs: [GITHUB_URL, 'https://www.linkedin.com/in/adam-wheatley-643810195'],
+              sameAs: [GITHUB_URL, LINKEDIN_URL],
             }),
           }}
         />
